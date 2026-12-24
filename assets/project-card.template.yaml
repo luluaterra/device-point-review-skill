@@ -1,0 +1,157 @@
+# 项目参数卡模板 —— 复制到项目目录后填写
+# 用法：能确定的照实填；确定不了的写 待确认，并在 notes 说明缺它阻断哪一步。
+# 本文件是"项目规则"的载体：项目专属细则写在这里，不要写回 skill。
+
+meta:
+  project: ""                 # 项目名称
+  building: ""                # 楼栋（含平台标准名称）
+  device_type: ""             # 设备类型，如 风机盘管 / 摄像机 / 水井
+  target_mode: ""             # SPACE_BASED | ENTITY_BASED | HYBRID
+  card_version: ""            # 参数卡自身版本，如 2026-09-15
+  prepared_by: ""
+  notes: ""
+
+spatial_container:
+  types: []                   # 封闭房间 / 独立功能区 / 走廊 / 大厅 / 电梯厅 / 设备平台 / 室外分区
+  not_applicable: []          # 不适用步骤，每项写 {step, reason, alternative, approved_by}
+  independent_zones_priority: null   # 独立功能区是否优先于连续空间（true/false/待确认）
+
+drawings:
+  files: []                   # [{file, path, version, size, mtime, sha256, encrypted, superseded}]
+  parse_ok: null              # 是否可解析（真实验证过）
+  units: ""                   # 图纸单位
+  ucs_to_wcs: ""              # UCS 与 WCS 关系
+  xref_status: ""             # 外部参照情况
+  block_transforms: ""        # 块旋转/缩放/镜像/嵌套情况
+  layers:
+    device: ""
+    wall: ""
+    door: ""
+    room_name: ""
+    position_code: ""
+    frame: ""
+    other: []
+
+# 通用流水线运行入口。没有这一段时，参数卡只能作为说明文件，不能驱动 run-universal.js。
+execution:
+  walls: ""                 # 建筑墙体 DXF 明文路径；相对路径相对本参数卡目录
+  devices_dxf: ""           # 设备图 DXF；为空时使用 walls
+  device_mode: block         # block | cluster | both
+  wall_layers: []            # 墙体图层；禁止留空后让脚本猜
+  device_layers: []
+  device_blocks: []
+  text_layers: []
+  frame: ""                  # minx,miny,maxx,maxy；或改用 frame_layer/frame_block
+  frame_layer: ""
+  frame_block: ""
+  bg_image: ""
+  floor: ""
+  scale: null
+  rotate: 0
+  flip_y: true
+  decimals: 3
+  grid: 25
+  wall_thickness: 130
+  max_gap: 3000
+  min_area: 0.5
+  snap: 5
+  boundary_tol: 50
+  on_wall_tol: 300
+  text_from_blocks: false
+  position_code_layers: []    # 位置编号文字所在图层（S3 用：房间内唯一编号 → 平台位置ID）
+  space_xlsx: ""             # 平台空间位置导出表；相对路径相对本参数卡目录
+  space_sheet: ""            # 空间表工作表名；留空取第一个可见表
+  space_building_field: ""   # 空间表里"楼栋"列的真实列名
+  space_floor_field: ""      # 空间表里"楼层"列的真实列名
+  space_code_field: ""       # 空间表里"位置编号"列的真实列名
+  space_id_field: ""         # 空间表里"位置ID"列的真实列名
+  building: ""               # 平台标准楼栋名（位置ID反查的键之一）
+  z_value: null              # required 模式下的固定 Z；按项目规定填
+  na_declarations: ""        # xyz_mode=xy_only 时必须填写：参数卡声明 + 替代证据 + 确认来源
+  xyz_mode: required          # required | xy_only；xy_only 必须有项目批准和替代证据
+
+floors:
+  frame_to_floor: []          # [{frame, floors: [...], shared: true/false}]
+  representative_layer: ""    # 基准层（共用图框时）
+  propagation_allowed: []     # 可传播内容：空间关系 / 位置编号前缀 / 坐标
+  propagation_precondition: ""  # 传播前提（如"基准层逐台复核通过"）
+
+coordinates:
+  origin_x: ""                # 图框原点
+  origin_y: ""
+  origin_z: ""
+  axis_x: ""                  # X 方向定义
+  axis_y: ""                  # Y 方向定义（含 Y 是否翻转）
+  scale_x: null
+  scale_y: null
+  unit_conversion: ""
+  decimals: null              # 最终小数位数
+  z_rule: ""
+  xyz_mode: required           # required | xy_only；不得隐式降级
+  z_source: ""                # 设备实体 / 平台规则 / 人工确认 / N/A原因
+  control_points: []          # 控制点或样例设备 [{name, cad, expected}]
+  tolerance: null             # 允许误差
+
+tolerances:
+  endpoint_snap: null         # 端点吸附容差
+  polygon_close: null         # 多边形闭合容差
+  near_wall_risk: null        # 靠墙高风险距离
+  near_door_risk: null        # 靠门高风险距离
+  point_on_line: null         # 点在线容差
+  unit: ""                    # 以上容差的单位，必须写
+
+scope:
+  original_total: null        # 原始设备总数
+  fixed_exclusions: []        # 固定排除名单（逐条）
+  fixed_exclusion_reason: ""
+  valid_scope: ""
+
+repeat_policy:
+  mode: ""                    # 默认高危 / 按几何实际判断 / 其他
+  applies_to: []              # 适用范围，如 ["南区"]
+  allow_conditions: []        # 允许保留重复的全部条件
+  notes: ""
+
+template:
+  file: ""                    # 原始平台模板路径（只读）
+  sheets_writable: []         # 允许写入的工作表
+  data_start_row: null
+  data_end_col: ""
+  field_whitelist: []         # 允许写入的字段
+  append_rows_allowed: null
+  header_row: null
+  notes: ""
+
+platform:
+  location_table: ""       # 最新平台空间位置导出表；没有唯一反查证据时不得上传
+  building_field: ""
+  floor_field: ""
+  position_code_field: ""
+  position_id_field: "位置ID"
+  lookup_key: [building, floor, position_code]
+
+user_confirmed_facts:
+  # 逐条记录，禁止合并成概括性描述
+  - date: ""                  # YYYY-MM-DD
+    fact: ""
+    source: ""                # 对话 / 文档名 / 批次
+    scope: ""                 # 影响的楼栋、楼层或设备编号
+
+superseded_conclusions:
+  # 已失效的历史结论，必须写清被谁替代
+  - conclusion: ""
+    status: ""                # 已作废 / 草案未实施 / 过程版
+    superseded_by: ""
+    date: ""
+
+gold_set:
+  file: ""                    # 黄金样本文件
+  total: null
+  rule_version: ""
+
+outputs:
+  review_table: ""
+  evidence_table: ""
+  problem_list: ""
+  upload_file: ""
+  report: ""

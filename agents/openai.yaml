@@ -1,0 +1,6 @@
+interface:
+  display_name: "设备点位视觉审查"
+  short_description: "上传前用证据链审查设备归属、位置ID与XY"
+  default_prompt: "使用 $设备点位视觉审查skill 审查这批设备的房间归属、位置编号/位置ID 与 XY 坐标，先读项目参数卡并列出阻断项。"
+policy:
+  allow_implicit_invocation: true
